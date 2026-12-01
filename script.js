@@ -1,29 +1,24 @@
-const categories=["Vibrators","For Him","Bondage & BDSM","Lingerie","Lubricants","Wellness Essentials"];
+const categories=["All","Vibrators","For Him","Bondage & BDSM","Lingerie","Lubricants","Wellness Essentials"];
 let activeCategory="All";
+let products=[];
 const grid=document.getElementById("product-grid");
 const search=document.getElementById("search");
 const title=document.getElementById("catalogue-title");
 const count=document.getElementById("count");
-const symbols={"Vibrators":"✦","For Him":"◈","Bondage & BDSM":"◇","Lingerie":"✧","Lubricants":"◌","Wellness Essentials":"＋"};
+const euro=new Intl.NumberFormat("en-IE",{style:"currency",currency:"EUR"});
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function render(){
- const query=search.value.trim().toLowerCase();
- const shown=activeCategory==="All"?categories:categories.filter(c=>c===activeCategory);
- const matching=shown.filter(c=>!query||c.toLowerCase().includes(query));
+ const q=search.value.trim().toLowerCase();
+ const filtered=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(!q||(p.name+" "+p.category+" "+p.description).toLowerCase().includes(q)));
  title.textContent=activeCategory==="All"?"All products":activeCategory;
- count.textContent=matching.length?matching.length+" collections":"No matching collections";
- grid.innerHTML=matching.map(c=>'<article class="empty-card"><div class="empty-art" aria-hidden="true">'+symbols[c]+'</div><div><small>MED LIFE LONDON COLLECTION</small><h3>'+c+'</h3><p>Product gallery ready — product photos and details will be added to this collection.</p></div></article>').join("")||'<p>No matching categories. Try another search.</p>';
+ count.textContent=filtered.length+" products";
+ grid.innerHTML=filtered.map(p=>'<article class="product-card"><div class="product-image">'+(p.image?'<img loading="lazy" src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(p.name)+'">':'<span class="product-monogram">S</span>')+'<span class="product-tag">'+escapeHTML(p.category)+'</span></div><div class="product-info"><h3>'+escapeHTML(p.name)+'</h3><p>'+escapeHTML(p.description)+'</p><strong class="product-price">'+euro.format(p.priceEUR)+'</strong></div></article>').join("")||'<p class="no-products">No products found. Try another search or category.</p>';
 }
-function chooseCategory(category){
- activeCategory=category;
- document.querySelectorAll("[data-category]").forEach(button=>button.classList.toggle("selected",button.dataset.category===category));
- document.querySelectorAll(".category-card").forEach(button=>button.classList.toggle("chosen",button.dataset.category===category));
- search.value="";
- render();
-}
-document.querySelectorAll("[data-category]").forEach(button=>button.addEventListener("click",()=>{chooseCategory(button.dataset.category);document.getElementById("catalogue").scrollIntoView({behavior:"smooth"});}));
+function chooseCategory(category){activeCategory=category;document.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("selected",b.dataset.category===category));search.value="";render();}
+document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{chooseCategory(b.dataset.category);document.getElementById("catalogue").scrollIntoView({behavior:"smooth"});}));
 search.addEventListener("input",render);
 const menu=document.getElementById("menu");
 menu.addEventListener("click",()=>{const nav=document.getElementById("nav");const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"×":"☰";});
-document.querySelectorAll("#nav a").forEach(link=>link.addEventListener("click",()=>{document.getElementById("nav").classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰";}));
+document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>{document.getElementById("nav").classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰";}));
 document.getElementById("year").textContent=new Date().getFullYear();
-render();
+fetch("products.json").then(r=>r.json()).then(data=>{products=data;render();}).catch(()=>{count.textContent="Catalogue could not be loaded";});
