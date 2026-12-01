@@ -15,7 +15,7 @@ function render(){
  const filtered=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(!q||(p.name+" "+p.category+" "+p.description).toLowerCase().includes(q)));
  title.textContent=activeCategory==="All"?(currentLang==="ar"?"كل المنتجات":"All products"):activeCategory;
  count.textContent=filtered.length+" products";
- grid.innerHTML=filtered.map(p=>'<article class="product-card"><div class="product-image">'+(p.image?'<img loading="lazy" src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(p.name)+'">':'<span class="product-monogram">S</span>')+'<span class="product-tag">'+escapeHTML(p.category)+'</span></div><div class="product-info"><h3>'+escapeHTML(p.name)+'</h3><p>'+escapeHTML(p.description)+'</p><strong class="product-price">'+euro.format(p.priceEUR)+'</strong></div></article>').join("")||'<p class="no-products">No products found. Try another search or category.</p>';
+ grid.innerHTML=filtered.map(p=>'<article class="product-card"><div class="product-image">'+(p.image?'<button class="image-zoom" type="button" aria-label="Enlarge '+escapeHTML(p.name)+'"><img loading="lazy" src="'+escapeHTML(p.image)+'" alt="'+escapeHTML(p.name)+'"></button>':'<span class="product-monogram">S</span>')+'<span class="product-tag">'+escapeHTML(p.category)+'</span></div><div class="product-info"><h3>'+escapeHTML(p.name)+'</h3><p>'+escapeHTML(p.description)+'</p><strong class="product-price">'+euro.format(p.priceEUR)+'</strong></div></article>').join("")||'<p class="no-products">No products found. Try another search or category.</p>';
 }
 function chooseCategory(category){activeCategory=category;document.querySelectorAll("[data-category]").forEach(b=>b.classList.toggle("selected",b.dataset.category===category));search.value="";render();}
 document.querySelectorAll("[data-category]").forEach(b=>b.addEventListener("click",()=>{chooseCategory(b.dataset.category);document.getElementById("catalogue").scrollIntoView({behavior:"smooth"});}));
@@ -25,3 +25,16 @@ menu.addEventListener("click",()=>{const nav=document.getElementById("nav");cons
 document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>{document.getElementById("nav").classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰";}));
 document.getElementById("year").textContent=new Date().getFullYear();
 fetch("products.json").then(r=>r.json()).then(data=>{products=data;render();}).catch(()=>{count.textContent="Catalogue could not be loaded";});
+
+const lightbox=document.createElement("div");
+lightbox.className="image-lightbox";
+lightbox.setAttribute("role","dialog");
+lightbox.setAttribute("aria-modal","true");
+lightbox.setAttribute("aria-label","Product image preview");
+lightbox.innerHTML='<button class="lightbox-close" type="button" aria-label="Close image">×</button><img alt="">';
+document.body.appendChild(lightbox);
+const lightboxImage=lightbox.querySelector("img");
+function closeLightbox(){lightbox.classList.remove("open");lightboxImage.removeAttribute("src");}
+grid.addEventListener("click",event=>{const button=event.target.closest(".image-zoom");if(!button)return;const img=button.querySelector("img");lightboxImage.src=img.src;lightboxImage.alt=img.alt;lightbox.classList.add("open");});
+lightbox.addEventListener("click",event=>{if(event.target===lightbox||event.target.closest(".lightbox-close"))closeLightbox();});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")closeLightbox();});
