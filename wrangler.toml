@@ -1,3 +1,4 @@
+# SECRETS catalogue Worker with R2-backed product image storage
 name = "secretscatalog"
 main = "worker.js"
 compatibility_date = "2026-12-02"
