@@ -1,0 +1,7 @@
+worker.js
+wrangler.toml
+.assetsignore
+netlify.toml
+README.md
+.git
+.gitignore

@@ -24,7 +24,7 @@ const menu=document.getElementById("menu");
 menu.addEventListener("click",()=>{const nav=document.getElementById("nav");const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"×":"☰";});
 document.querySelectorAll("#nav a").forEach(a=>a.addEventListener("click",()=>{document.getElementById("nav").classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰";}));
 document.getElementById("year").textContent=new Date().getFullYear();
-fetch("products.json").then(r=>r.json()).then(data=>{products=data;render();}).catch(()=>{count.textContent="Catalogue could not be loaded";});
+fetch("/api/products").then(r=>r.json()).then(data=>{products=data;render();}).catch(()=>{count.textContent="Catalogue could not be loaded";});
 
 const lightbox=document.createElement("div");
 lightbox.className="image-lightbox";
