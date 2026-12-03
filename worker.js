@@ -103,7 +103,7 @@ export default {
       let changed = false;
       const usedCodes = new Set(products.map(p => String(p.code || "")).filter(Boolean));
       for (const product of products) {
-        if (!/^#?\\d{4}$/.test(String(product.code || ""))) {
+        if (!/^#?\d{4}$/.test(String(product.code || ""))) {
           let code;
           do { code = "#" + String(1000 + Math.floor(Math.random() * 9000)); } while (usedCodes.has(code));
           product.code = code; usedCodes.add(code); changed = true;
