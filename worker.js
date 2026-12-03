@@ -54,6 +54,13 @@ async function serveImage(key, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const siteAssets = { "/": ["site/index.html", "text/html; charset=utf-8"], "/index.html": ["site/index.html", "text/html; charset=utf-8"], "/styles.css": ["site/styles.css", "text/css; charset=utf-8"], "/script.js": ["site/script.js", "text/javascript; charset=utf-8"] };
+    if (siteAssets[url.pathname] && request.method === "GET") {
+      const [key, type] = siteAssets[url.pathname];
+      const object = await env.IMAGES.get(key);
+      if (!object) return new Response("Site asset not found", { status: 404 });
+      return new Response(object.body, { headers: { "Content-Type": type, "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" } });
+    }
     if (url.pathname === "/admin" || url.pathname === "/admin/") {
       return env.ASSETS.fetch(new Request(new URL("/admin.html", url), request));
     }
