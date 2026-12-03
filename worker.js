@@ -59,7 +59,8 @@ export default {
     }
     if (url.pathname === "/med-life-london-logo.jpg" && request.method === "GET") {
       return serveImage("med-life-london-logo.jpg", env);
-    }\n    if (url.pathname.startsWith("/images/products/") && request.method === "GET") {
+    }
+    if (url.pathname.startsWith("/images/products/") && request.method === "GET") {
       const key = url.pathname.slice(1);
       if (!/^images\/products\/\d+\.(jpg|png|webp|gif)$/.test(key)) return new Response("Not found", { status: 404 });
       return serveImage(key, env);
