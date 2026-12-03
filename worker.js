@@ -61,8 +61,10 @@ export default {
       if (!object) return new Response("Site asset not found", { status: 404 });
       return new Response(object.body, { headers: { "Content-Type": type, "Cache-Control": "no-cache", "X-Content-Type-Options": "nosniff" } });
     }
-    if (url.pathname === "/admin" || url.pathname === "/admin/") {
-      return env.ASSETS.fetch(new Request(new URL("/admin.html", url), request));
+    if (url.pathname === "/admin" || url.pathname === "/admin/" || url.pathname === "/admin.html") {
+      const adminPage = await env.IMAGES.get("site/admin.html");
+      if (adminPage) return new Response(adminPage.body, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
+      return new Response("Admin page is being configured", { status: 503 });
     }
     if (url.pathname === "/med-life-london-logo.jpg" && request.method === "GET") {
       return serveImage("med-life-london-logo.jpg", env);
