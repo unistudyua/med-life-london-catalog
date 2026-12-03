@@ -2,6 +2,7 @@ const COOKIE = "secrets_admin";
 const SESSION_SECONDS = 8 * 60 * 60;
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 const MANIFEST_KEY = "catalogue/manifest.json";
+const PRODUCTS_KEY = "catalogue/products.json";
 
 function json(data, status = 200, extra = {}) {
   return new Response(JSON.stringify(data), {
@@ -91,14 +92,38 @@ export default {
       return json({ ok: true }, 200, { "Set-Cookie": COOKIE + "=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0" });
     }
     if (url.pathname === "/api/products" && request.method === "GET") {
-      const response = await env.ASSETS.fetch(new Request(new URL("/products.json", url)));
-      if (!response.ok) return json({ error: "Catalogue unavailable" }, 502);
-      const products = await response.json();
+      let products;
+      const saved = await env.IMAGES.get(PRODUCTS_KEY);
+      if (saved) { try { products = await saved.json(); } catch { products = null; } }
+      if (!Array.isArray(products)) {
+        const response = await env.ASSETS.fetch(new Request(new URL("/products.json", url)));
+        if (!response.ok) return json({ error: "Catalogue unavailable" }, 502);
+        products = await response.json();
+      }
       const manifest = await getManifest(env);
       for (const product of products) {
         if (manifest[String(product.id)]) product.image = manifest[String(product.id)];
       }
-      return json(products, 200, { "Cache-Control": "public, max-age=60" });
+      return json(products, 200, { "Cache-Control": "no-store" });
+    }
+    if (url.pathname === "/api/products" && request.method === "PUT") {
+      if (!sameOrigin(request)) return json({ error: "Invalid origin" }, 403);
+      if (!(await isAdmin(request, env))) return json({ error: "Please sign in again." }, 401);
+      let products;
+      try { products = await request.json(); } catch { return json({ error: "Invalid catalogue data." }, 400); }
+      if (!Array.isArray(products) || products.length > 1000) return json({ error: "Invalid product list." }, 400);
+      const clean = [];
+      const ids = new Set();
+      for (const p of products) {
+        const id = Number(p.id), name = String(p.name || "").trim(), category = String(p.category || "").trim();
+        const priceEUR = Number(p.priceEUR);
+        if (!Number.isSafeInteger(id) || id < 1 || ids.has(id) || !name || name.length > 180 || !category || category.length > 80 || !Number.isFinite(priceEUR) || priceEUR < 0 || priceEUR > 1000000) return json({ error: "Check product IDs, names, categories and prices." }, 400);
+        ids.add(id);
+        clean.push({ id, name, category, priceEUR, description: String(p.description || "").slice(0, 2000), image: String(p.image || ""), source: String(p.source || "") });
+      }
+      clean.sort((a,b) => a.id-b.id);
+      await env.IMAGES.put(PRODUCTS_KEY, JSON.stringify(clean), { httpMetadata: { contentType: "application/json; charset=utf-8", cacheControl: "no-store" } });
+      return json({ ok: true, count: clean.length });
     }
     if (url.pathname === "/api/upload" && request.method === "POST") {
       if (!sameOrigin(request)) return json({ error: "Invalid origin" }, 403);
