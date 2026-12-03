@@ -116,7 +116,7 @@ export default {
       const previous = await getManifest(env);
       const oldUrl = previous[productId];
       await env.IMAGES.put(key, await file.arrayBuffer(), { httpMetadata: { contentType: file.type, cacheControl: "public, max-age=31536000, immutable" } });
-      previous[productId] = "/" + key;
+      previous[productId] = "/" + key + "?v=" + Date.now();
       await env.IMAGES.put(MANIFEST_KEY, JSON.stringify(previous), { httpMetadata: { contentType: "application/json" } });
       if (oldUrl && oldUrl !== previous[productId]) {
         const oldKey = String(oldUrl).replace(/^\//, "");
