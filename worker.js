@@ -124,9 +124,13 @@ export default {
       if (!Array.isArray(products) || products.length > 1000) return json({ error: "Invalid product list." }, 400);
       const clean = [];
       const ids = new Set();
+      const codes = new Set();
       for (const p of products) {
         const id = Number(p.id), name = String(p.name || "").trim(), category = String(p.category || "").trim();
         const priceEUR = Number(p.priceEUR);
+        const code = String(p.code || "");
+        if (!/^#\\d{4}$/.test(code) || codes.has(code)) return json({ error: "Product codes must be unique four-digit codes." }, 400);
+        codes.add(code);
         if (!Number.isSafeInteger(id) || id < 1 || ids.has(id) || !name || name.length > 180 || !category || category.length > 80 || !Number.isFinite(priceEUR) || priceEUR < 0 || priceEUR > 1000000) return json({ error: "Check product IDs, names, categories and prices." }, 400);
         ids.add(id);
         clean.push({ id, code, name, category, priceEUR, description: String(p.description || "").slice(0, 2000), image: String(p.image || ""), source: String(p.source || "") });
