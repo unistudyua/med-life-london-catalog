@@ -9,3 +9,71 @@
 .lightbox-close{position:absolute;top:20px;right:24px;border:1px solid #d5bd91;background:#17120f;color:#f3e4c8;font-size:32px;line-height:1;width:48px;height:48px;cursor:pointer}
 
 .product-code{display:block;margin-top:10px;margin-bottom:3px;color:#9a7741;font:700 11px 'DM Sans',sans-serif;letter-spacing:1.5px}
+
+
+/* SECRETS visual refresh */
+:root{--ink:#f8edf5;--black:#160713;--gold:#d9b878;--gold2:#f0d69d;--paper:#1a0917;--muted:#b7a2b3;--line:#49223f;--pink:#ed1680;--plum:#2b1027}
+body{background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+.announcement{background:#0d050c;color:#f3c5df;border-bottom:1px solid #51203f}
+.announcement b{color:#f32b91}.announcement span{color:#c7a9bd}
+.site-header{background:#160713;border-color:#51203f;box-shadow:0 8px 28px #0005}
+.brand-name{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;letter-spacing:3px;color:#fff}
+.brand-name small{font:700 8px "DM Sans",sans-serif;letter-spacing:3px;color:#e6a6c9}
+.brand-logo{border:1px solid #d9b878;padding:2px}
+.site-header nav a{color:#ead8e5;font-size:12px}
+.site-header nav a:hover{color:#ff4aa2}
+.language-toggle{border-color:#8f3b70;color:#ffd3e9}
+.header-link,.primary-link{color:#fff;background:linear-gradient(120deg,#e20b78,#f44ca4);border:1px solid #ff83bd;box-shadow:0 7px 24px #df08764a}
+.hero{position:relative;isolation:isolate;min-height:540px;padding:70px 8%;background:#130711 url('/secrets-hero.webp') left center/auto 100% no-repeat;align-items:center;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,5,13,.10) 0%,rgba(20,7,18,.28) 34%,rgba(20,7,18,.94) 57%,#160713 100%)}
+.hero-copy{margin-left:auto;width:min(48%,590px);max-width:590px}
+.eyebrow{color:#ff79b8;letter-spacing:2.7px}
+.hero h1{font:600 clamp(52px,6vw,82px)/.92 "Cormorant Garamond",Georgia,serif;letter-spacing:-1px;color:#fff;margin-bottom:20px}
+.hero h1 em,.about-copy h2 em{color:#f52a91}
+.hero-intro{font-size:15px;line-height:1.8;color:#ead7e5;max-width:430px}
+.hero-note{color:#e4c7d9;font-size:9px;letter-spacing:1.5px}
+.hero-note span{width:30px;height:2px;background:#f52a91}
+.catalogue-section{background:radial-gradient(ellipse at 50% 0%,#32102c 0%,#1a0917 45%,#140711 100%);padding:76px 7%}
+.catalogue-heading h2,.about-copy h2{font:600 clamp(38px,4.5vw,58px)/1 "Cormorant Garamond",Georgia,serif;color:#fff}
+.count{color:#c5aabd}
+.search-box{background:#250e21;border:1px solid #663052;border-radius:30px}
+.search-box input{color:#fff}.search-box input::placeholder{color:#b99bb0}
+.search-box span{color:#f44a9d}
+.filter{border:1px solid #673052;background:#230d20;color:#ead6e4;border-radius:30px;padding:10px 16px;font-size:10px}
+.filter.selected,.filter:hover{background:#e80c7b;border-color:#f65aa8;color:#fff}
+.euro{color:#c7a8bd}
+.product-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.product-card{background:linear-gradient(155deg,#2b1027,#170814);border:1px solid #572544;border-radius:20px;overflow:hidden;box-shadow:0 14px 34px #0003}
+.product-card:hover{transform:translateY(-5px);border-color:#e72b8d;box-shadow:0 18px 40px #e10b7820}
+.product-image{height:270px;background:radial-gradient(ellipse at 50% 40%,#4a1741,#210d20 70%);border-bottom:1px solid #51203f}
+.product-image img{padding:18px}
+.product-tag{background:#e8117c;color:white;border-radius:6px;font-weight:700}
+.product-info{background:transparent;padding:19px;min-height:190px}
+.product-info h3{font:600 17px/1.35 Manrope,sans-serif;color:#fff}
+.product-info p{font-size:11px;color:#c6adbf;line-height:1.7}
+.product-code{display:inline-block;align-self:flex-start;background:#f34a9b;color:#250b1e;padding:6px 11px;border-radius:8px;font:800 12px Manrope;letter-spacing:.7px}
+.product-price{font:700 24px Manrope,sans-serif;color:#ff4c9e}
+.about-section{background:#10050e;border-top:1px solid #572544}
+.about-logo{background:radial-gradient(circle,#3b1533,#160713 72%);border-color:#d9b878}
+.about-copy h2{color:#fff}.about-copy>p:not(.eyebrow){color:#d0b9cb;font-size:14px}
+.text-link{color:#ff79b8}
+footer{background:#090309;border-top:1px solid #48203b;color:#c9b2c4}
+.footer-brand{color:#fff}
+@media(max-width:900px){.hero{min-height:460px;padding:55px 6%;background-position:30% center}.hero-copy{width:55%}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){
+.hero{min-height:570px;padding:265px 7% 36px;background-size:auto 330px;background-position:20% top}
+.hero:before{background:linear-gradient(180deg,rgba(20,7,18,0) 0%,#160713 56%,#160713 100%)}
+.hero-copy{width:100%;max-width:none;margin:0}
+.hero h1{font-size:58px}
+.hero-intro{font-size:13px}
+.catalogue-section{padding:54px 5%}
+.catalogue-heading h2,.about-copy h2{font-size:42px}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.product-image{height:175px}
+.product-info{padding:12px;min-height:195px}
+.product-info h3{font-size:12px}
+.product-info p{font-size:9px}
+.product-price{font-size:18px}
+.product-code{font-size:10px;padding:5px 8px}
+.site-header{padding:0 4%}
+}
