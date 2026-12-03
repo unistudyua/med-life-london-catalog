@@ -24,7 +24,7 @@ body{background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
 .site-header nav a:hover{color:#ff4aa2}
 .language-toggle{border-color:#8f3b70;color:#ffd3e9}
 .header-link,.primary-link{color:#fff;background:linear-gradient(120deg,#e20b78,#f44ca4);border:1px solid #ff83bd;box-shadow:0 7px 24px #df08764a}
-.hero{position:relative;isolation:isolate;min-height:540px;padding:70px 8%;background:#130711 url('/secrets-hero.webp') left center/auto 100% no-repeat;align-items:center;overflow:hidden}
+.hero{position:relative;isolation:isolate;min-height:540px;padding:70px 8%;background:#130711 url('https://www.afterblooms.com/cdn/shop/collections/Ab_spraying.jpg?v=1781729072&width=1100') left center/auto 100% no-repeat;align-items:center;overflow:hidden}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,5,13,.10) 0%,rgba(20,7,18,.28) 34%,rgba(20,7,18,.94) 57%,#160713 100%)}
 .hero-copy{margin-left:auto;width:min(48%,590px);max-width:590px}
 .eyebrow{color:#ff79b8;letter-spacing:2.7px}
