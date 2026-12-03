@@ -100,6 +100,16 @@ export default {
         if (!response.ok) return json({ error: "Catalogue unavailable" }, 502);
         products = await response.json();
       }
+      let changed = false;
+      const usedCodes = new Set(products.map(p => String(p.code || "")).filter(Boolean));
+      for (const product of products) {
+        if (!/^#?\\d{4}$/.test(String(product.code || ""))) {
+          let code;
+          do { code = "#" + String(1000 + Math.floor(Math.random() * 9000)); } while (usedCodes.has(code));
+          product.code = code; usedCodes.add(code); changed = true;
+        } else product.code = String(product.code).startsWith("#") ? String(product.code) : "#" + product.code;
+      }
+      if (changed || !saved) await env.IMAGES.put(PRODUCTS_KEY, JSON.stringify(products), { httpMetadata: { contentType: "application/json; charset=utf-8", cacheControl: "no-store" } });
       const manifest = await getManifest(env);
       for (const product of products) {
         if (manifest[String(product.id)]) product.image = manifest[String(product.id)];
@@ -119,7 +129,7 @@ export default {
         const priceEUR = Number(p.priceEUR);
         if (!Number.isSafeInteger(id) || id < 1 || ids.has(id) || !name || name.length > 180 || !category || category.length > 80 || !Number.isFinite(priceEUR) || priceEUR < 0 || priceEUR > 1000000) return json({ error: "Check product IDs, names, categories and prices." }, 400);
         ids.add(id);
-        clean.push({ id, name, category, priceEUR, description: String(p.description || "").slice(0, 2000), image: String(p.image || ""), source: String(p.source || "") });
+        clean.push({ id, code, name, category, priceEUR, description: String(p.description || "").slice(0, 2000), image: String(p.image || ""), source: String(p.source || "") });
       }
       clean.sort((a,b) => a.id-b.id);
       await env.IMAGES.put(PRODUCTS_KEY, JSON.stringify(clean), { httpMetadata: { contentType: "application/json; charset=utf-8", cacheControl: "no-store" } });
